@@ -13,13 +13,13 @@ setenv VIRTUAL_ENV /home/kmox/Desktop/kois/envy
 
 set _OLD_VIRTUAL_PATH="$PATH"
 setenv PATH "$VIRTUAL_ENV/"bin":$PATH"
+setenv VIRTUAL_ENV_PROMPT envy
 
 
 set _OLD_VIRTUAL_PROMPT="$prompt"
 
 if (! "$?VIRTUAL_ENV_DISABLE_PROMPT") then
-    set prompt = '(envy) '"$prompt"
-    setenv VIRTUAL_ENV_PROMPT '(envy) '
+    set prompt = "("envy") $prompt:q"
 endif
 
 alias pydoc python -m pydoc

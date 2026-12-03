@@ -34,6 +34,7 @@ class UserProfile(models.Model):
         BRIGADIER = "BRIGADIER", "Brigadier"
         MAJOR_GENERAL = "MAJOR_GENERAL", "Major General"
         LT_GENERAL = "LT_GENERAL", "Lieutenant General"
+        CHIEF_OF_DEFENCE = "CHIEF_OF_DEFENCE", "Chief of Defence Force"
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
