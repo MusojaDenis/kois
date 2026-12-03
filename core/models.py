@@ -22,6 +22,18 @@ class UserProfile(models.Model):
         SENIOR_PRIVATE = "SENIOR_PRIVATE", "Senior Private"
         CORPORAL = "CORPORAL", "Corporal"
         SERGEANT = "SERGEANT", "Sergeant"
+        SENIOR_SERGEANT = "SENIOR_SERGEANT", "Senior Sergeant"
+        WARRANT_OFFICER_II = "WARRANT_OFFICER_II", "Warrant Officer II"
+        WARRANT_OFFICER_I = "WARRANT_OFFICER_I", "Warrant Officer I"
+        SND_LIEUTENANT = "2ND_LIEUTENANT", "2nd Lieutenant"
+        FST_LIEUTENANT = "1ST_LIEUTENANT", "1st Lieutenant"
+        CAPTAIN = "CAPTAIN", "Captain"
+        MAJOR = "MAJOR", "Major"
+        LT_COLONEL = "LT_COLONEL", "Lieutenant Colonel"
+        COLONEL = "COLONEL", "Colonel"
+        BRIGADIER = "BRIGADIER", "Brigadier"
+        MAJOR_GENERAL = "MAJOR_GENERAL", "Major General"
+        LT_GENERAL = "LT_GENERAL", "Lieutenant General"
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,

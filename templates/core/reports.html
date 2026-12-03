@@ -399,8 +399,7 @@
                             <th>Passenger Weight (Lbs)</th>
                             <th>Luggage Items</th>
                             <th>Luggage Weight (Lbs)</th>
-                            <!-- <th>Booking Status</th> -->
-                        
+                       
                         </tr>
                     </thead>
 
@@ -423,8 +422,7 @@
 
                                 <td>{{ booking.luggage_count }}</td>
                                 <td>{{ booking.luggage_weight_kg|floatformat:2 }}</td>
-
-                             
+                                
                             </tr>
                         {% endfor %}
                         
@@ -436,18 +434,28 @@
                             <td>{{ total_passenger_weight|floatformat:2 }} Lbs</td>
                             <td>{{ total_luggage_count }}</td>
                             <td>{{ total_luggage_weight|floatformat:2 }} Lbs</td>
-                            <td colspan="2"></td>
+                           
                         </tr>
                     </tfoot>
                 </table>
             </div>
         </div>
-        <div class="row g-3 mb-2">
+        <div class="row gx-3 gy-1 mb-2">
+            <div class="col-12">
+                <h5 class="text-center fw-bold mb-0">Flight Summary</h5>
+            </div>
+
+
             <div class="col-sm-3 col-lg-3">
                 <div class="card summary-card shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Passengers on Board</div>
-                        <div class="summary-value">{{ passenger_count }}</div>
+
+                    <div class="text-muted">
+                Passenger(s) on Board :<span class="summary-value fw-bold text-dark">{{ passenger_count }}</span> 
+                </div> 
+                <div class="text-muted">
+                    Total Passenger Weight: <span class="summary-value fw-bold text-dark">{{ total_passenger_weight|floatformat:2 }} Lbs</span>
+                </div>
                     </div>
                 </div>
             </div>
@@ -455,8 +463,13 @@
             <div class="col-sm-3 col-lg-3">
                 <div class="card summary-card shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Number of Luggage Items</div>
-                        <div class="summary-value">{{ total_luggage_count }}</div>
+                        <div class="text-muted">
+                    Number of Luggage Items: <span class="summary-value fw-bold text-dark">{{ total_luggage_count }}</span>
+                </div>
+                
+                <div class="text-muted">
+                    Total Luggage Weight: <span class="summary-value fw-bold text-dark">{{ total_luggage_weight|floatformat:2 }} Lbs</span>
+                </div>
                     </div>
                 </div>
             </div>
@@ -464,25 +477,14 @@
             <div class="col-sm-3 col-lg-3">
                 <div class="card summary-card shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Total Passenger Weight</div>
-                        <div class="summary-value">
-                            {{ total_passenger_weight|floatformat:2 }} Lbs
-                        </div>
-                    </div>
+                        <div class="text-muted mt-1">
+                    Total Combined Weight: <span class="summary-value fw-bold text-dark">{{ total_passenger_weight|add:total_luggage_weight|floatformat:2 }} Lbs</span>
                 </div>
-            </div>
-
-            <div class="col-sm-3 col-lg-3">
-                <div class="card summary-card shadow-sm">
-                    <div class="card-body">
-                        <div class="text-muted">Total Luggage Weight</div>
-                        <div class="summary-value">
-                            {{ total_luggage_weight|floatformat:2 }} Lbs
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
 
         <!-- Authorization and printing -->
         <div class="signature-section card shadow-sm mb-4">
@@ -506,7 +508,7 @@
                             <p>No passenger booking records.</p>
                         {% endfor %}
 
-                        <div class="mt-4">
+                        <div class="mt-1">
                             <div class="signature-line"></div>
                             <div>Signature of Authorizing Officer</div>
                         </div>
@@ -518,7 +520,7 @@
                             {{ report_prepared_by.username }}
                         </p>
 
-                        <div class="mt-4">
+                        <div class="mt-1">
                             <div class="signature-line"></div>
                             <div>Signature of Reporting Officer</div>
                         </div>

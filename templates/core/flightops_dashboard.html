@@ -93,7 +93,9 @@
             <div class="text-uppercase text-white-50 small px-3 mt-4 mb-2">
                 Flight Manager
             </div>
-
+            <a href="#">
+                Check Flight Schedule
+            </a>
             <a href="#">
                 Flight Reports
             </a>
@@ -135,8 +137,8 @@
                                 <th>Reserved Seats</th>
                                 <th>Available Seats</th>
                                 <th>View</th>
-                                <th>Status / Responsibility</th>
                                 <th>Action</th>
+                                <th>Status / Responsibility</th>
                                 <th>Action</th>
                                 <th>Action</th>
                             </tr>
@@ -164,8 +166,32 @@
                                     <td>
                                         <a href="{% url 'core:flightops_route_detail' route.id %}"
                                            class="btn btn-sm btn-outline-primary">
-                                            View
+                                            Pre-flight Actions
                                         </a>
+                                    </td>
+                                    
+                                    <td>
+                                        {% if route.responsibility %}
+                                            <button class="btn btn-sm btn-secondary"
+                                                    type="button" disabled>
+                                                Taken
+                                            </button>
+                                        {% elif route.flight_status == "NOT_AVAILABLE" %}
+                                            <button class="btn btn-sm btn-secondary"
+                                                    type="button" disabled>
+                                                Unavailable
+                                            </button>
+                                        {% else %}
+                                            <form method="post"
+                                                  action="{% url 'core:take_flight' route.id %}"
+                                                  onsubmit="return confirm('Take responsibility for this flight?');">
+                                                {% csrf_token %}
+                                                <button class="btn btn-sm btn-success"
+                                                        type="submit">
+                                                    Take a Flight
+                                                </button>
+                                            </form>
+                                        {% endif %}
                                     </td>
 
                                     <td>
@@ -201,33 +227,11 @@
                                         {% endif %}
                                     </td>
 
-                                    <td>
-                                        {% if route.responsibility %}
-                                            <button class="btn btn-sm btn-secondary"
-                                                    type="button" disabled>
-                                                Taken
-                                            </button>
-                                        {% elif route.flight_status == "NOT_AVAILABLE" %}
-                                            <button class="btn btn-sm btn-secondary"
-                                                    type="button" disabled>
-                                                Unavailable
-                                            </button>
-                                        {% else %}
-                                            <form method="post"
-                                                  action="{% url 'core:take_flight' route.id %}"
-                                                  onsubmit="return confirm('Take responsibility for this flight?');">
-                                                {% csrf_token %}
-                                                <button class="btn btn-sm btn-success"
-                                                        type="submit">
-                                                    Take a Flight
-                                                </button>
-                                            </form>
-                                        {% endif %}
-                                    </td>
+                                    
                                     <td>
                                         <a href="{% url 'core:flightops_route_detail' route.id %}"
                                            class="btn btn-sm btn-outline-primary">
-                                            complete flight
+                                            After flight Actions
                                         </a>
                                     </td>
                                     <td>
@@ -257,3 +261,4 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

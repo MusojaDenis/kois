@@ -28,13 +28,23 @@
 </head>
 
 <body>
-<nav class="navbar navbar-dark kois-navbar px-3">
-    <a class="navbar-brand fw-bold"
-       href="{% url 'core:flightops_home' %}">KENYA AIRFORCE OPERATIONS INFORMATION SYSTEM (KOIS)</a>
+<nav class="navbar navbar-dark kois-navbar px-3 px-lg-4">
+    <a class="navbar-brand fw-bold" href="{% url 'core:booking_admin_home' %}">
+        KENYA AIRFORCE OPERATIONS INFORMATION SYSTEM (KOIS)
+    </a>
 
-    <span class="text-white">
-        Service Number: {{ request.user.username }}
-    </span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-white small">
+            Service Number: {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'core:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-light btn-sm" type="submit">
+                Logout
+            </button>
+        </form>
+    </div>
 </nav>
 
 <main class="container-fluid px-3 px-lg-4 py-4">

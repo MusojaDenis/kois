@@ -15,19 +15,22 @@
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
-    <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">
-        KOIS
+<nav class="navbar navbar-dark kois-navbar px-3 px-lg-4">
+    <a class="navbar-brand fw-bold" href="{% url 'core:booking_admin_home' %}">
+        KENYA AIRFORCE OPERATIONS INFORMATION SYSTEM (KOIS)
     </a>
 
     <div class="d-flex align-items-center gap-3">
-        <span class="text-white">
-            Administrator: {{ request.user.username }}
+        <span class="text-white small">
+            Service Number: {{ request.user.username }}
         </span>
-        <a class="btn btn-outline-light btn-sm"
-           href="{% url 'core:home' %}">
-            Home
-        </a>
+
+        <form method="post" action="{% url 'core:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-light btn-sm" type="submit">
+                Logout
+            </button>
+        </form>
     </div>
 </nav>
 
@@ -46,6 +49,7 @@
                 <h3 class="mb-0">{{ total_users }}</h3>
             </div>
         </div>
+        
     </div>
 
     {% if messages %}
@@ -132,6 +136,7 @@
                         <th>Email</th>
                         <th>Phone Number</th>
                         <th>Assigned Role</th>
+                        <th>Edit</th>
                         <th>Account Status</th>
                     </tr>
                 </thead>
@@ -156,6 +161,12 @@
                                 <span class="badge text-bg-secondary">
                                     {{ profile.get_role_display }}
                                 </span>
+                            </td>
+                            <td>
+                                <a href="#"
+                                     class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                 </a>
                             </td>
                             <td>
                                 {% if profile.user.is_active %}
@@ -189,9 +200,9 @@
     </div>
 
     <div class="mt-4">
-        <a href="{% url 'core:home' %}" class="btn btn-outline-dark">
-            Back to KOIS Home
-        </a>
+        <a class="btn btn-outline-primary mt-3 flex-grow-1" href="{% url 'core:booking_admin_home' %}">
+        Back to Dashboard
+    </a>
     </div>
 </main>
 
