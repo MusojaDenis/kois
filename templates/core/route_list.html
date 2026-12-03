@@ -10,13 +10,23 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-dark px-4" style="background:#10243a">
-    <a class="navbar-brand fw-bold" href="{% url 'core:booking_admin_home' %}">KOIS</a>
-    <span class="text-white">Service Number: {{ request.user.username }}</span>
-    <form method="post" action="{% url 'core:logout' %}">
-        {% csrf_token %}
-        <button class="btn btn-outline-light btn-sm">Logout</button>
-    </form>
+<nav class="navbar navbar-dark kois-navbar px-3 px-lg-4">
+    <a class="navbar-brand fw-bold" href="{% url 'core:booking_admin_home' %}">
+        KENYA AIRFORCE OPERATIONS INFORMATION SYSTEM (KOIS)
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-white small">
+            Service Number: {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'core:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-light btn-sm" type="submit">
+                Logout
+            </button>
+        </form>
+    </div>
 </nav>
 
 <main class="container-fluid px-lg-4 py-4">
@@ -58,14 +68,26 @@
                         <td>{{ route.departure_datetime|date:"d M Y H:i" }}</td>
                         <td>{{ route.arrival_datetime|date:"d M Y H:i" }}</td>
                         <td>{{ route.available_seats }}</td>
-                        <td>{{ route.reserved_seats }}</td>
+                        <td><span class="badge text-bg-warning">
+                                   {{ route.reserved_seats }}
+                                </span></td>
                         <td>
-                            {% if route.flight_status == "FULL" %}
-                                <span class="badge text-bg-danger">Full</span>
+                            {% if route.flight_status == "NOT_AVAILABLE" %}
+                                <span class="badge text-bg-secondary">
+                                    Not Available
+                                </span>
+                            {% elif route.flight_status == "FULL" %}
+                                <span class="badge text-bg-danger">
+                                    Full
+                                </span>
                             {% elif route.flight_status == "RESERVED" %}
-                                <span class="badge text-bg-warning">Reserved seats</span>
+                                <span class="badge text-bg-warning">
+                                    Reserved
+                                </span>
                             {% else %}
-                                <span class="badge text-bg-success">Available</span>
+                                <span class="badge text-bg-success">
+                                    Available
+                                </span>
                             {% endif %}
                         </td>
                     </tr>
